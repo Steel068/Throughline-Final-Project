@@ -11,12 +11,9 @@ from __future__ import annotations
 import re
 from collections import defaultdict
 from datetime import datetime, timezone
-from typing import Dict, List, Optional
+from typing import Dict, List
 
-from .model import (
-    CandidateLink, ExaminationStatus, Exhibit, ExhibitStatus, Finding,
-    FindingType, Statement,
-)
+from .model import ExaminationStatus, ExhibitStatus, Finding, FindingType
 from .money import amounts, dates, fmt
 from .register import CandidateWriter, Register
 

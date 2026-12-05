@@ -18,8 +18,8 @@ from typing import Any, Dict, List, Optional
 from .access import AccessControl
 from .model import (
     Actor, CandidateLink, Disposition, DispositionAction, ExaminationStatus,
-    Exhibit, Finding, Package, PackageStatus, Role, SearchRecord, Statement,
-    View, to_jsonable,
+    Exhibit, Finding, Package, Role, SearchRecord, Statement, View,
+    to_jsonable,
 )
 
 
@@ -207,10 +207,8 @@ class CandidateWriter:
     def set_examination_status(self, statement_id: str,
                                status: ExaminationStatus) -> None:
         st = self._r.statements[statement_id]
-        before = st.examination_status.value
         st.examination_status = status
         self._log("set_examination_status", statement_id, status.value)
-        _ = before
 
 
 class DispositionWriter:

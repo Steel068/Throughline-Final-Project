@@ -11,7 +11,7 @@ The report never says a package is clean, complete or verified (FR-12, P-10).
 from __future__ import annotations
 
 from datetime import datetime, timezone
-from typing import List, Optional
+from typing import List
 
 from .guard import screen_or_refuse
 from .model import (

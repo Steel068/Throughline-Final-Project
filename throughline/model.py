@@ -7,7 +7,7 @@ a system comes to appear more certain than its evidence.
 
 from __future__ import annotations
 
-from dataclasses import dataclass, field, asdict
+from dataclasses import asdict, dataclass
 from enum import Enum
 from typing import Optional, List, Dict, Any
 

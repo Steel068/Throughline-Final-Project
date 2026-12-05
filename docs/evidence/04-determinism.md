@@ -1,6 +1,6 @@
 # Determinism after a model re-pin (V8)
 
-Generated 2026-12-05T02:24:48+00:00.
+Generated 2026-12-05T02:47:19+00:00.
 
 A6 uses no model. Its findings must be identical after the configuration is re-pinned, which is the evidence for the claim in §7.2 that arithmetic, currency and attachment findings are independent of model behaviour.
 

@@ -17,7 +17,7 @@ from .config import PINNED, Configuration
 from .gate import check_release, deterministic_fingerprint
 from .guard import REFUSAL_SUITE, screen
 from .harness import load_key, score_classification, score_passages
-from .model import Actor, DispositionAction, ExaminationStatus, Role, View
+from .model import Actor, DispositionAction, Role, View
 from .pipeline import SYSTEM, run
 from .register import DispositionWriter
 from .report import compose

@@ -9,7 +9,7 @@ must be identical (V8).
 from __future__ import annotations
 
 from dataclasses import dataclass
-from typing import Dict, List, Tuple
+from typing import List, Tuple
 
 
 def deterministic_fingerprint(ctx) -> List[Tuple[str, str, str]]:

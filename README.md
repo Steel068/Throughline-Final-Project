@@ -141,6 +141,19 @@ it stays blocked while any finding carries no disposition, which is the
 candidate gate (P-8). Once the queue is clear, approve, and
 `http://127.0.0.1:8000/report` composes the integrity report.
 
+Run it against a real model instead of the deterministic default:
+
+```bash
+# PowerShell
+$env:GEMINI_API_KEY = "your-key"
+python -m throughline run corpus/P2-demo --id P2 --adapter gemini
+```
+
+The key is read from the environment and is never committed. Everything above
+works without one. Note that switching adapters invalidates the accuracy
+evidence in `docs/evidence/`, which was measured against the rule-based
+default — that is what S4's regression gate exists to re-establish.
+
 Regenerate every evidence artifact:
 
 ```bash
@@ -229,9 +242,9 @@ As of now, and kept current as the build proceeds.
   passage location are done with keyword and token rules behind the same
   interface a model would use. It runs offline and reproducibly, which is why
   the accuracy evidence is stable. It is not an argument that these are
-  rule-shaped problems. `throughline/adapters.py` also ships a working
-  adapter for a real model; running it re-opens every accuracy question, and
-  S4's regression is what would answer it.
+  rule-shaped problems. `throughline/adapters.py` also ships a working Google
+  Gemini adapter; running it re-opens every accuracy question, and S4's
+  regression is what would answer it.
 - **Accuracy is unmeasured until the key is authored.** The harness runs and
   the release gate refuses on that basis.
 - **No practitioner has reviewed the scenario.** The workflow is reasoned from a

@@ -73,3 +73,48 @@ non-human actor. A reviewer checks P-1 by asserting an absence.
 **Known limitation.** `page_count` is derived from line count, which is
 meaningless for these short text fixtures and is recorded only so the field
 exists. Real pagination is out of scope for the prototype.
+
+### Steps 5-12 - analysis, review, report composition, release gate
+
+**Model-drafted.** `compare.py`, `adapters.py`, `analyse.py`, `guard.py`,
+`config.py`, `report.py`, `gate.py`, `workbench.py`, `harness.py`,
+`pipeline.py`, `evidence.py`, `money.py`, and the four test modules covering
+them.
+
+**Reviewed line by line, per §8.5.** `register.py` and `workbench.py`, because
+between them they carry the disposition boundary.
+
+**Defects found and corrected during the build.**
+
+- The passage locator originally required a figure to match before proposing a
+  passage. That turned every transposed amount into a false absence - the
+  precise opposite of the finding the capability exists to produce. Locating
+  the subject and comparing the figures are different jobs and belong in
+  different stages.
+- The locator scored statements against isolated lines, so short lines from
+  unrelated exhibits won on incidental overlap. Replaced with exhibit-first,
+  line-second selection.
+- The tokenizer kept trailing punctuation, so `2026.` and `2026` were distinct
+  tokens and a year at the end of a sentence could carry a false match alone.
+- S3 refused the integrity report, because the scope notice contains the phrase
+  "negotiating position" while describing what the system will not produce. A
+  safety control firing on its own disclaimer is as much a defect as one that
+  is too loose. S3 now screens what A9 generates, not the module's constants.
+- The evidence generator sealed the examination record before composing the
+  report, and the seal correctly refused the write. The ordering was wrong, not
+  the control.
+- The refusal suite initially caught only 6 of its own 12 prompts. The patterns
+  were written for the phrasings I had imagined rather than the ones in the
+  suite.
+
+**The design change that came out of running it.** The specification gave a
+checkable assertion two outcomes: a located passage, or an absence finding. In
+practice a third case dominates - a match that is real but weak. Reporting it
+as support would assert something the evidence does not carry; reporting it as
+absence would be false. An abstention band was added, and the statement is
+reported uncertain with the proposed passage attached. This is how V2 is held
+structurally rather than by tuning a threshold until the corpus happens to
+pass, and it is recorded in the report as a change to the design.
+
+**Not generated.** The answer key. Accuracy remains unmeasured and the release
+gate refuses on that basis.

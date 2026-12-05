@@ -1,8 +1,8 @@
 INTEGRITY REPORT - package P2
 Matter M-2026-0144
-Composed 2026-12-05T02:24:48+00:00
+Composed 2026-12-05T02:47:19+00:00
 Adapter rule-based-1.0.0; configuration rule-based-1.0.0 / statement-v1 / t1:locate=0.28,abstain=0.55
-Approved by M. Feld (u-feld) at 2026-12-05T02:24:48+00:00 via attorney_view
+Approved by M. Feld (u-feld) at 2026-12-05T02:47:19+00:00 via attorney_view
 
 SCOPE AND LIMITATIONS. This report records whether each statement in the demand letter corresponds to a passage in an attached exhibit. It performs no legal analysis, makes no determination of liability or claim validity, assigns no value to the claim, and comments on no offer or negotiating position. It does not establish that any statement is true. Statements marked not examined were classified as attorney characterisation, argument or legal conclusion and were deliberately not assessed. The absence of a finding is not a finding of correctness.
 
@@ -93,56 +93,56 @@ SCOPE AND LIMITATIONS. This report records whether each statement in the demand 
 3. OPEN FINDINGS AND DISPOSITIONS
    F-00001  indexed_not_attached
       Exhibit 12 (Discharge Summary, Harbor Physical Therapy) is listed in the exhibit index but no file was submitted
-      confirmed by D. Okafor (paralegal_view) at 2026-12-05T02:24:48+00:00
+      confirmed by D. Okafor (paralegal_view) at 2026-12-05T02:47:19+00:00
    F-00044  low_confidence_match
       a passage was located at confidence 0.5, below the 0.55 needed to report support; the proposed passage is attached for review
-      confirmed by D. Okafor (paralegal_view) at 2026-12-05T02:24:48+00:00
+      confirmed by D. Okafor (paralegal_view) at 2026-12-05T02:47:19+00:00
    F-00055  low_confidence_match
       a passage was located at confidence 0.528, below the 0.55 needed to report support; the proposed passage is attached for review
-      confirmed by D. Okafor (paralegal_view) at 2026-12-05T02:24:48+00:00
+      confirmed by D. Okafor (paralegal_view) at 2026-12-05T02:47:19+00:00
    F-00062  low_confidence_match
       a passage was located at confidence 0.519, below the 0.55 needed to report support; the proposed passage is attached for review
-      confirmed by D. Okafor (paralegal_view) at 2026-12-05T02:24:48+00:00
+      confirmed by D. Okafor (paralegal_view) at 2026-12-05T02:47:19+00:00
    F-00069  low_confidence_match
       a passage was located at confidence 0.357, below the 0.55 needed to report support; the proposed passage is attached for review
-      confirmed by D. Okafor (paralegal_view) at 2026-12-05T02:24:48+00:00
+      confirmed by D. Okafor (paralegal_view) at 2026-12-05T02:47:19+00:00
    F-00076  low_confidence_match
       a passage was located at confidence 0.329, below the 0.55 needed to report support; the proposed passage is attached for review
-      confirmed by D. Okafor (paralegal_view) at 2026-12-05T02:24:48+00:00
+      confirmed by D. Okafor (paralegal_view) at 2026-12-05T02:47:19+00:00
    F-00079  low_confidence_match
       a passage was located at confidence 0.547, below the 0.55 needed to report support; the proposed passage is attached for review
-      confirmed by D. Okafor (paralegal_view) at 2026-12-05T02:24:48+00:00
+      confirmed by D. Okafor (paralegal_view) at 2026-12-05T02:47:19+00:00
    F-00082  low_confidence_match
       a passage was located at confidence 0.502, below the 0.55 needed to report support; the proposed passage is attached for review
-      confirmed by D. Okafor (paralegal_view) at 2026-12-05T02:24:48+00:00
+      confirmed by D. Okafor (paralegal_view) at 2026-12-05T02:47:19+00:00
    F-00093  unsupported_assertion
       no passage in the 15 registered exhibits supports this statement
-      escalated by D. Okafor (paralegal_view) at 2026-12-05T02:24:48+00:00
+      escalated by D. Okafor (paralegal_view) at 2026-12-05T02:47:19+00:00
    F-00102  unsupported_assertion
       no passage in the 15 registered exhibits supports this statement
-      escalated by D. Okafor (paralegal_view) at 2026-12-05T02:24:48+00:00
+      escalated by D. Okafor (paralegal_view) at 2026-12-05T02:47:19+00:00
    F-00103  value_mismatch
       letter states $4,820.00; cited passage reads $353.72
-      corrected by D. Okafor (paralegal_view) at 2026-12-05T02:24:48+00:00
+      corrected by D. Okafor (paralegal_view) at 2026-12-05T02:47:19+00:00
       original retained: '$4,820.00' -> '$4,280.00'
    F-00104  specials_arithmetic
       stated total $11,950.00; the 4 lines above sum to $11,550.00, a difference of $400.00
-      confirmed by D. Okafor (paralegal_view) at 2026-12-05T02:24:48+00:00
+      confirmed by D. Okafor (paralegal_view) at 2026-12-05T02:47:19+00:00
    F-00105  superseded_exhibit
       E09_pt_bill.txt (issued 05/02/2026) is superseded by E93_pt_bill_corrected.txt; this is a proposal and is not settled until a person confirms it
-      escalated by D. Okafor (paralegal_view) at 2026-12-05T02:24:48+00:00
+      escalated by D. Okafor (paralegal_view) at 2026-12-05T02:47:19+00:00
    F-00106  duplicate_exhibit
       identical content attached under 2 names: E02_er_record.txt, E92_beacon_ed_copy.txt; no copy is selected or removed
-      confirmed by D. Okafor (paralegal_view) at 2026-12-05T02:24:48+00:00
+      confirmed by D. Okafor (paralegal_view) at 2026-12-05T02:47:19+00:00
    F-00107  uncited_exhibit
       E90_pharmacy_receipt.txt is attached to the package but no statement in the letter cites it
-      confirmed by D. Okafor (paralegal_view) at 2026-12-05T02:24:48+00:00
+      confirmed by D. Okafor (paralegal_view) at 2026-12-05T02:47:19+00:00
    F-00108  uncited_exhibit
       E91_intake_notes.txt is attached to the package but no statement in the letter cites it
-      confirmed by D. Okafor (paralegal_view) at 2026-12-05T02:24:48+00:00
+      confirmed by D. Okafor (paralegal_view) at 2026-12-05T02:47:19+00:00
    F-00109  uncited_exhibit
       E92_beacon_ed_copy.txt is attached to the package but no statement in the letter cites it
-      confirmed by D. Okafor (paralegal_view) at 2026-12-05T02:24:48+00:00
+      confirmed by D. Okafor (paralegal_view) at 2026-12-05T02:47:19+00:00
 
 4. REVIEW RECORD
    sys: 253 recorded actions

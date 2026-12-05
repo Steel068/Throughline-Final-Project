@@ -11,7 +11,7 @@ findings would be the only ones carrying no evidence (NFR-01).
 from __future__ import annotations
 
 from datetime import datetime, timezone
-from typing import Dict, List, Optional, Tuple
+from typing import List, Tuple
 
 from .adapters import ModelAdapter
 from .config import ABSTAIN_ABOVE, Configuration

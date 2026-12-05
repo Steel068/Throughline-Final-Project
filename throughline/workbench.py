@@ -17,12 +17,10 @@ Standard library only: http.server, no framework.
 from __future__ import annotations
 
 import html
-import json
 import urllib.parse
 from http.server import BaseHTTPRequestHandler, HTTPServer
-from typing import Optional
 
-from .model import Actor, DispositionAction, ExaminationStatus, Role, View
+from .model import Actor, DispositionAction, ExaminationStatus, View
 from .register import DispositionWriter
 
 CSS = """
@@ -82,7 +80,7 @@ def make_server(ctx, paralegal: Actor, attorney: Actor,
     def actor_for(view: View) -> Actor:
         return attorney if view is View.ATTORNEY else paralegal
 
-    def finding_card(f, actor: Actor, view: View) -> str:
+    def finding_card(f, view: View) -> str:
         d = reg.disposition_of(f.finding_id)
         st = reg.statements.get(f.subject)
         ev = ""
@@ -139,7 +137,7 @@ def make_server(ctx, paralegal: Actor, attorney: Actor,
                f'{len(done)} dispositioned.</b> The package cannot reach '
                f'attorney review while any finding is open. An escalation is '
                f'a disposition and may proceed.</div>', "<h2>Findings</h2>"]
-        out += [finding_card(f, a, View.PARALEGAL) for f in pend + done]
+        out += [finding_card(f, View.PARALEGAL) for f in pend + done]
         out.append("<h2>Every statement</h2>")
         for s in sorted(reg.statements_for(a, ctx.package_id),
                         key=lambda s: s.ordinal):
@@ -173,11 +171,11 @@ def make_server(ctx, paralegal: Actor, attorney: Actor,
                 'carries a disposition. Approving records your name against '
                 'this package and seals the examination record.</div>')
         out = [gate, "<h2>Escalated to you</h2>"]
-        out += ([finding_card(f, a, View.ATTORNEY) for f in esc]
+        out += ([finding_card(f, View.ATTORNEY) for f in esc]
                 or ["<div class=card>Nothing was escalated.</div>"])
         if pend:
             out.append("<h2>Still open</h2>")
-            out += [finding_card(f, a, View.ATTORNEY) for f in pend]
+            out += [finding_card(f, View.ATTORNEY) for f in pend]
         out.append(f"<h2>What was never examined ({len(unex)})</h2>")
         out.append('<div class=note>These statements were classified as '
                    'attorney characterisation, argument or legal conclusion, '

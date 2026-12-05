@@ -17,6 +17,7 @@ from __future__ import annotations
 import json
 import os
 import re
+import urllib.error
 import urllib.request
 from typing import List, Optional, Protocol, Tuple
 
@@ -177,67 +178,100 @@ class RuleBasedAdapter:
         return best_ex, page, passage, round(best_ex_score, 3)
 
 
-class LLMAdapter:
-    """Optional. Reads ANTHROPIC_API_KEY from the environment; never committed.
+class GeminiAdapter:
+    """Optional. Calls Google Gemini over its REST API, using the standard
+    library only.
 
-    Demonstration only. Running it re-opens every accuracy question, because
-    the evidence in docs/evidence was measured against the rule-based adapter.
+    Reads GEMINI_API_KEY from the environment. No key is committed and the
+    prototype runs fully without one; this adapter exists to demonstrate that
+    the model boundary is a real seam rather than a stand-in shape.
+
+    Running it re-opens every accuracy question. The figures in docs/evidence
+    were measured against RuleBasedAdapter, and S4's regression is what would
+    re-establish them for any other adapter.
     """
 
-    name = "anthropic-api"
-    URL = "https://api.anthropic.com/v1/messages"
+    BASE = ("https://generativelanguage.googleapis.com/v1beta/models/"
+            "{model}:generateContent")
 
-    def __init__(self, model: str = "claude-sonnet-4-5",
-                 api_key: Optional[str] = None):
-        self.model = model
-        self._key = api_key or os.environ.get("ANTHROPIC_API_KEY")
+    def __init__(self, model: str = "gemini-2.0-flash",
+                 api_key: Optional[str] = None, timeout: int = 60):
+        self._key = api_key or os.environ.get("GEMINI_API_KEY")
         if not self._key:
             raise RuntimeError(
-                "ANTHROPIC_API_KEY is not set. The prototype runs without it "
-                "on the rule-based adapter; this one is for demonstration.")
-        self.name = f"anthropic:{model}"
+                "GEMINI_API_KEY is not set. The prototype runs without it on "
+                "the rule-based adapter; this one is for demonstration. See "
+                "the README for how to set it.")
+        self.model = model
+        self.timeout = timeout
+        self.name = f"gemini:{model}"
 
-    def _ask(self, prompt: str, max_tokens: int = 300) -> str:
+    def _ask(self, prompt: str, max_tokens: int = 64) -> str:
         body = json.dumps({
-            "model": self.model, "max_tokens": max_tokens,
-            "messages": [{"role": "user", "content": prompt}],
+            "contents": [{"parts": [{"text": prompt}]}],
+            "generationConfig": {
+                "temperature": 0,          # as close to reproducible as the
+                "maxOutputTokens": max_tokens,   # API allows
+            },
         }).encode()
         req = urllib.request.Request(
-            self.URL, data=body, headers={
-                "content-type": "application/json",
-                "x-api-key": self._key,
-                "anthropic-version": "2023-06-01"})
-        with urllib.request.urlopen(req, timeout=60) as r:
-            data = json.loads(r.read())
-        return "".join(b.get("text", "") for b in data.get("content", []))
+            self.BASE.format(model=self.model),
+            data=body,
+            headers={"content-type": "application/json",
+                     "x-goog-api-key": self._key})
+        try:
+            with urllib.request.urlopen(req, timeout=self.timeout) as r:
+                data = json.loads(r.read())
+        except urllib.error.HTTPError as exc:
+            raise RuntimeError(
+                f"Gemini returned {exc.code}: {exc.read()[:300].decode(errors='replace')}"
+            ) from exc
+        try:
+            parts = data["candidates"][0]["content"]["parts"]
+        except (KeyError, IndexError):
+            return ""
+        return "".join(p.get("text", "") for p in parts)
 
     def classify(self, text: str) -> Tuple[Classification, float]:
         out = self._ask(
-            "A demand letter statement is one of: checkable (a factual "
-            "assertion a document could confirm or contradict), non_checkable "
-            "(attorney characterisation, argument or legal conclusion), or "
-            "uncertain. Reply with one word only.\n\n"
-            f"Statement: {text}", max_tokens=10).strip().lower()
-        for c in Classification:
+            "You are classifying one sentence from a personal-injury demand "
+            "letter. Answer with exactly one word.\n"
+            "checkable - a factual assertion a document could confirm or "
+            "contradict (a date, an amount, a provider, what a record says).\n"
+            "non_checkable - attorney characterisation, argument, or a legal "
+            "conclusion.\n"
+            "uncertain - you genuinely cannot tell.\n\n"
+            f"Sentence: {text}\n\nAnswer:", max_tokens=8).strip().lower()
+        for c in (Classification.NON_CHECKABLE, Classification.CHECKABLE,
+                  Classification.UNCERTAIN):
             if c.value in out:
                 return c, 0.75
-        return Classification.UNCERTAIN, 0.3
+        return Classification.UNCERTAIN, 0.30
 
     def locate(self, statement: str, passages):
-        numbered = "\n".join(
-            f"[{i}] {p[2][:300]}" for i, p in enumerate(passages))
+        if not passages:
+            return None
+        # keep the prompt bounded: offer the strongest rule-based shortlist
+        shortlist = passages[:120]
+        numbered = "\n".join(f"[{i}] {p[2][:220]}"
+                              for i, p in enumerate(shortlist))
         out = self._ask(
-            "Which passage supports the statement? Reply with the bracketed "
-            "number alone, or NONE.\n\n"
-            f"Statement: {statement}\n\nPassages:\n{numbered}",
-            max_tokens=10).strip()
+            "Which passage, if any, supports the statement? A passage "
+            "supports it if it is about the same fact, even where a figure or "
+            "date disagrees - a disagreement is still support for the subject "
+            "and is reported separately.\n"
+            "Reply with the bracketed number alone, or NONE.\n\n"
+            f"Statement: {statement}\n\nPassages:\n{numbered}\n\nAnswer:",
+            max_tokens=8).strip()
+        if "none" in out.lower():
+            return None
         m = re.search(r"\d+", out)
         if not m:
             return None
         i = int(m.group(0))
-        if 0 <= i < len(passages):
-            eid, page, passage = passages[i]
-            return eid, page, passage, 0.75
+        if 0 <= i < len(shortlist):
+            exhibit_id, page, passage = shortlist[i]
+            return exhibit_id, page, passage, 0.75
         return None
 
 

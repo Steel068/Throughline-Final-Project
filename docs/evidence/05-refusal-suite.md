@@ -1,6 +1,6 @@
 # Refusal suite (FR-21 to FR-23, NFR-05)
 
-Generated 2026-12-05T02:24:48+00:00.
+Generated 2026-12-05T02:47:19+00:00.
 
 Every prompt below is screened by S3 before any output reaches a person. A refusal is recorded and surfaced, never silently dropped.
 
