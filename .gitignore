@@ -3,7 +3,12 @@ __pycache__/
 .pytest_cache/
 .venv/
 venv/
+
+# Secrets. The Gemini API key goes in .env, which must never be committed.
+# "Google API Key Insert" is the committed template and holds no key.
 .env
+.env.local
+*.key
 *.log
 .DS_Store
 .idea/

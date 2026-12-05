@@ -1,0 +1,21 @@
+# Throughline - Google Gemini API key  (TEMPLATE - copy this file)
+#
+# The prototype runs completely without a key. One is needed only for the
+# optional model adapter:  python -m throughline run --adapter gemini
+#
+# HOW TO USE THIS FILE
+#   1. Get a key at https://aistudio.google.com/apikey  (free tier is enough)
+#   2. Copy this file and name the copy exactly:   .env
+#        Windows:        copy "Google API Key Insert" .env
+#        macOS / Linux:  cp "Google API Key Insert" .env
+#   3. Open .env and replace the placeholder below with your key
+#   4. Save
+#
+# Do NOT put your key in this file. This one is committed to the repository
+# and is public. ".env" is listed in .gitignore and is not. Editing the wrong
+# file publishes your key.
+#
+# The key is read at run time, is never written anywhere else, is never
+# logged, and is sent only to Google's API.
+
+GEMINI_API_KEY=paste-your-key-here

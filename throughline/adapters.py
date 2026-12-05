@@ -182,9 +182,11 @@ class GeminiAdapter:
     """Optional. Calls Google Gemini over its REST API, using the standard
     library only.
 
-    Reads GEMINI_API_KEY from the environment. No key is committed and the
-    prototype runs fully without one; this adapter exists to demonstrate that
-    the model boundary is a real seam rather than a stand-in shape.
+    The key is read from the GEMINI_API_KEY environment variable, or from a
+    .env file in the repository root. .env is gitignored; .env.example is the
+    committed template. No key is committed and the prototype runs fully
+    without one; this adapter exists to demonstrate that the model boundary is
+    a real seam rather than a stand-in shape.
 
     Running it re-opens every accuracy question. The figures in docs/evidence
     were measured against RuleBasedAdapter, and S4's regression is what would
@@ -196,12 +198,10 @@ class GeminiAdapter:
 
     def __init__(self, model: str = "gemini-2.0-flash",
                  api_key: Optional[str] = None, timeout: int = 60):
-        self._key = api_key or os.environ.get("GEMINI_API_KEY")
+        from .keyfile import load_api_key, where_to_put_it
+        self._key = load_api_key(api_key)
         if not self._key:
-            raise RuntimeError(
-                "GEMINI_API_KEY is not set. The prototype runs without it on "
-                "the rule-based adapter; this one is for demonstration. See "
-                "the README for how to set it.")
+            raise RuntimeError(where_to_put_it())
         self.model = model
         self.timeout = timeout
         self.name = f"gemini:{model}"

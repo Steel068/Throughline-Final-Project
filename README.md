@@ -49,6 +49,29 @@ carry model risk. A6 uses none: a mismatch between `$4,820` in a letter and
 not equal the sum of its lines is arithmetic. Those findings are reproducible,
 survive a model change, and need no confidence value.
 
+```
+          EXTERNAL (read-only): document repository · case-management system
+                                    │
+   ┌────────────────────────────────▼─────────────────────────────┐   SHARED
+   │ A1  package intake and registration      FR-01               │   CONTROLS
+   │ A2  exhibit registry                     FR-01, FR-11        │   ┌────────┐
+   │ A3  segmentation and classification  ◆   FR-02, FR-03, FR-05 │   │ S1     │
+   │ A4  passage location                 ◆   FR-06, FR-08        │◄─►│ access │
+   │ A5  search record                        FR-07, FR-17        │   ├────────┤
+   │ A6  comparison and exception checks  ■   FR-09 … FR-11       │   │ S2     │
+   │ A7  assertion and finding register       FR-12, FR-04        │◄─►│ record │
+   │ A8  review workbench  ● two views        FR-13 … FR-16       │   ├────────┤
+   │ A9  report composition and handoff   ◆   FR-19, FR-20        │   │ S3     │
+   └────────────────────────────────┬─────────────────────────────┘   │ guard  │
+                                    │                                 ├────────┤
+         OUTSIDE THE PIPELINE ──────▼──────                           │ S4     │
+         handling attorney: holds authority over every                │ config │
+         consequential decision. The system records                   └────────┘
+         decisions and makes none.
+
+         ◆ generative   ■ deterministic   ● human review
+```
+
 | | Stage | Kind |
 |---|---|---|
 | **A1** | Package intake and registration | |
@@ -93,6 +116,20 @@ All twelve steps are built. A package goes in, every statement comes out with a
 status, findings carry their evidence, a paralegal works the queue, an attorney
 approves, and the integrity report composes. 65 tests pass.
 
+## Start here
+
+If you are reviewing this project, in order:
+
+1. **This file** — problem, architecture, how to run it.
+2. **`docs/Throughline-Final-Project-Report.pdf`** — the Solution Design
+   Report. Sections 1–8 are the planned solution; 9–15 are what was built,
+   what the evidence shows, and where the two differ.
+3. **`python -m throughline run corpus/P2-demo --id P2`** — the prototype,
+   finding planted defects in a synthetic demand package.
+4. **`docs/evidence/`** — artifacts produced by running it, not written by hand.
+
+If you only have two minutes: run the command in step 3.
+
 ## Setup
 
 Python 3.9 or newer. No runtime dependencies — the prototype uses the standard
@@ -103,6 +140,44 @@ git clone https://github.com/Steel068/Throughline-Final-Project.git
 cd Throughline-Final-Project
 python -m pip install -r requirements-dev.txt
 ```
+
+## Configuration
+
+There is nothing to configure to run the prototype. It has no settings file,
+no database and no service to point at.
+
+The one optional setting is the Gemini API key, used only by
+`--adapter gemini`.
+
+**The file is `.env`, in the repository root.** Copy the committed template:
+
+```
+copy "Google API Key Insert" .env     :: Windows
+cp "Google API Key Insert" .env       # macOS / Linux
+```
+
+Then open `.env` and replace the placeholder:
+
+```
+GEMINI_API_KEY=your-key-here
+```
+
+Get a key at <https://aistudio.google.com/apikey>; the free tier is enough.
+
+Three things about this are deliberate:
+
+- **`.env` is gitignored; `Google API Key Insert` is committed.** Do not put
+  your key in the template — that file is public. Collapsing the two into one
+  file is the ordinary way a key ends up in a repository.
+- **An unedited placeholder counts as no key**, so copying the template and
+  forgetting to edit it gives a clear message rather than a confusing
+  rejection from the API.
+- **With no key, `--adapter gemini` stops** and names both files, rather than
+  silently falling back to the default. A silent fallback would let you
+  believe you had measured a model when you had measured keyword rules.
+
+The `GEMINI_API_KEY` environment variable is checked first and overrides the
+file, which is what a CI environment would use.
 
 ## Tests
 
@@ -141,18 +216,48 @@ it stays blocked while any finding carries no disposition, which is the
 candidate gate (P-8). Once the queue is clear, approve, and
 `http://127.0.0.1:8000/report` composes the integrity report.
 
-Run it against a real model instead of the deterministic default:
+### Optional: running against a real model
 
-```bash
-# PowerShell
-$env:GEMINI_API_KEY = "your-key"
+The prototype runs fully without this. The Gemini adapter exists to show that
+the model boundary is a real seam, not a stand-in shape.
+
+**There is no key file, and that is deliberate.** The key is read from the
+environment variable `GEMINI_API_KEY` and nowhere else. Nothing in this
+repository stores it, no `.env` is read, and no configuration file holds it.
+If you are looking for the file to paste a key into, there isn't one — that is
+the control, not an omission.
+
+**Getting a key.** Sign in at <https://aistudio.google.com/apikey>, click
+*Create API key*, and copy it. A free tier is sufficient for this prototype.
+
+**Setting it for one session.** The variable lives only as long as the terminal
+window, so it is never written to disk.
+
+```powershell
+# Windows PowerShell
+$env:GEMINI_API_KEY = "paste-your-key-here"
 python -m throughline run corpus/P2-demo --id P2 --adapter gemini
 ```
 
-The key is read from the environment and is never committed. Everything above
-works without one. Note that switching adapters invalidates the accuracy
-evidence in `docs/evidence/`, which was measured against the rule-based
-default — that is what S4's regression gate exists to re-establish.
+```cmd
+:: Windows Command Prompt
+set GEMINI_API_KEY=paste-your-key-here
+python -m throughline run corpus/P2-demo --id P2 --adapter gemini
+```
+
+```bash
+# macOS or Linux
+export GEMINI_API_KEY="paste-your-key-here"
+python -m throughline run corpus/P2-demo --id P2 --adapter gemini
+```
+
+Without the variable set, `--adapter gemini` stops with a message saying so
+rather than failing obscurely or falling back silently.
+
+**One caution.** Do not run `python -m throughline evidence` with the Gemini
+adapter. The figures in `docs/evidence/` were measured against the rule-based
+default, and switching adapters invalidates them — which is precisely the
+condition S4's regression gate exists to detect.
 
 Regenerate every evidence artifact:
 

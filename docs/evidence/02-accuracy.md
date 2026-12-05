@@ -1,6 +1,6 @@
 # Accuracy against the answer key
 
-Generated 2026-12-05T02:47:18+00:00.
+Generated 2026-12-05T03:31:58+00:00.
 
 The key is hand-authored (§8.5). Statements that have not been keyed are excluded from the measurement rather than assumed correct.
 
