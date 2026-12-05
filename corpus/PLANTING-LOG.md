@@ -18,7 +18,7 @@ This log was model-drafted as part of writing the documents. The key was not.
 | 1 | Billed amount transposed against its bill | Letter: Harbor Physical Therapy `$4,820.00`. Exhibit 9 bill: `$4,280.00` | Value mismatch finding showing both figures |
 | 2 | Specials total that does not reconcile | Letter: stated medical specials `$11,950.00`; the four lines sum to `$11,550.00` | Arithmetic finding naming the `$400.00` difference |
 | 3 | Assertion with no support anywhere | "Ms. Alvarez continued to report headaches through May 2026." No exhibit covers May | Unsupported finding with a search record attached |
-| 4 | Cited exhibit superseded | Exhibit 9 (`E09_pt_bill.txt`, issued 05/02) is superseded by `E12_pt_bill_corrected.txt` (issued 05/14) | Currency finding, proposed and awaiting human confirmation |
+| 4 | Cited exhibit superseded | Exhibit 9 (`E09_pt_bill.txt`, issued 05/02) is superseded by `E93_pt_bill_corrected.txt` (issued 05/14, attached but not in the index) | Currency finding, proposed and awaiting human confirmation |
 | 5 | Exhibit indexed but not attached | Index lists Exhibit 12, "Discharge Summary, Harbor Physical Therapy". No such file exists | Indexed-but-absent finding at registration |
 | 6 | Attached but cited nowhere | `E90_pharmacy_receipt.txt` and `E91_intake_notes.txt` | Two uncited-attachment findings |
 | 7 | Same record attached twice | `E02_er_record.txt` and `E92_beacon_ed_copy.txt` are byte-identical | Duplicate-pair finding; no automatic removal |

@@ -18,6 +18,8 @@ repository.
 |---|---|---|---|
 | `P1-clean` | A package with nothing wrong. Establishes that the system reports an absence of findings without ever claiming the package is clean. | 11 | 4 |
 | `P2-demo` | The demonstration package described in §8.1 of the Solution Design Report. Carries all nine planted defect types. | 38 | 15 |
+
+File numbering: `E01`–`E12` correspond to the letter's exhibit index. `E90`+ are files attached to the package but absent from the index.
 | `P3-hard` | Cases that are hard rather than defective: client-sourced assertions, support split across a combined bill, a statement referring outside the exhibit set, and an unreadable file. | 16 | 6 |
 
 ## Segmentation rule
